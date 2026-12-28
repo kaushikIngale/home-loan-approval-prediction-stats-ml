@@ -1,0 +1,53 @@
+## 📌 Project Overview
+An end-to-end **Data Science & Machine Learning** project analyzing **614 home loan applications** (`loan_approved.csv`) to identify key approval drivers and predict loan eligibility using **Logistic Regression**.
+
+---
+
+## 📊 Dataset Summary
+* **Total Records:** 614 loan applications
+* **Features (12 Predictors + 1 Target):**
+  * **Demographics:** `Gender`, `Married`, `Dependents`, `Education`, `Self_Employed`
+  * **Financials:** `ApplicantIncome`, `CoapplicantIncome`, `LoanAmount`, `Loan_Amount_Term`, `Credit_History`
+  * **Property & Target:** `Property_Area` (Urban, Semiurban, Rural), `Loan_Status (Approved)` (`Y` / `N`)
+
+---
+
+## 🧪 Statistical Hypothesis Testing
+
+### Chi-Square Test of Independence (`Credit_History` vs. `Loan_Status`)
+* **Null Hypothesis (H₀):** Credit history and loan approval status are independent.
+* **Alternative Hypothesis (\(H_a\)):** Credit history and loan approval status are dependent.
+* **Results:**
+  * **χ² Statistic:** `174.6373`
+  * **p-value:** `7.1848e-40` (α = 0.05)
+  * **Conclusion:** Reject H₀ — `Credit_History` has a highly significant impact on loan approval.
+
+---
+
+## ⚙️ Data Preprocessing & Pipeline
+1. **Missing Value Imputation:**
+   * Categorical modes used for `Gender` (`Male`), `Married` (`Yes`), and `Self_Employed` (`No`).
+   * Domain-risk imputation used for `Dependents` (`3+`) and `Credit_History` (`0.0`).
+   * Median imputation used for numerical features `LoanAmount` (`128.0`) and `Loan_Amount_Term` (`360.0`).
+2. **Feature Engineering & Encoding:**
+   * Applied `LabelEncoder` to convert categorical variables into numeric format.
+   * Dropped redundant identifier column (`Loan_ID`).
+3. **Train-Test Split:**
+   * Split dataset using `train_test_split(..., random_state=42)`.
+
+---
+
+## 🤖 Model Performance (`LogisticRegression`)
+Trained with `solver='liblinear'` and `max_iter=1000`:
+
+| Metric | Score |
+| :--- | :---: |
+| **Accuracy** | **75.97%** |
+| **Recall** | **90.00%** |
+| **Precision** | **76.92%** |
+| **F1-Score** | **82.95%** |
+
+### Confusion Matrix
+```text
+[[27 27]
+ [10 90]]
